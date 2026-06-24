@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khan Tanjim | Portfolio & AI Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0d1117; /* Dark charcoal background matching your screenshot style */
+            color: #c9d1d9;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            gap: 30px;
+        }
+        .card {
+            background: #161b22; /* Dark gray card color */
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            padding: 40px;
+            flex: 1;
+        }
+        .portfolio-side {
+            flex: 1.4;
+        }
+        .calculator-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .profile-header h2 {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .profile-header p {
+            color: #58a6ff; /* Light blue accent for role */
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .line {
+            height: 1px;
+            background: #30363d;
+            margin: 20px 0;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #58a6ff;
+            border-left: 4px solid #58a6ff;
+            padding-left: 10px;
+            margin: 25px 0 15px 0;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .section-content {
+            color: #8b949e;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        /* Profile Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .info-item strong {
+            color: #ffffff;
+        }
+
+        /* Skill Matrix progress bars */
+        .skill-bar-container {
+            margin-bottom: 12px;
+        }
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            color: #ffffff;
+            font-size: 14px;
+        }
+        .progress-bar {
+            background-color: #30363d;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background-color: #58a6ff;
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        /* Project Section Styles */
+        .project-item {
+            background: #21262d;
+            border-left: 4px solid #238636; /* Green border for active projects */
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border: 1px solid #30363d;
+        }
+        .project-item h4 {
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+        .project-link {
+            font-size: 13px;
+            color: #58a6ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Buttons Styles */
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .social-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+            transition: opacity 0.2s;
+        }
+        .social-btn:hover { opacity: 0.9; }
+        .email-btn { background-color: #da3633; }
+        .linkedin-btn { background-color: #1f6feb; }
+
+        /* Calculator Specific Styles */
+        .calc-title {
+            font-size: 22px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .calculator {
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            max-width: 340px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        .calc-screen {
+            width: 100%;
+            height: 60px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 24px;
+            text-align: right;
+            padding: 0 15px;
+            margin-bottom: 20px;
+        }
+        .calc-keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .calc-btn {
+            height: 50px;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #30363d;
+            color: #ffffff;
+            transition: background 0.2s;
+        }
+        .calc-btn:hover { background-color: #8b949e; color: #0d1117; }
+        .op-btn { background-color: #f0883e; color: white; }
+        .op-btn:hover { background-color: #d46a1f; }
+        .clear-btn { background-color: #da3633; color: white; }
+        .clear-btn:hover { background-color: #b62320; }
+        .equal-btn { background-color: #238636; color: white; grid-column: span 2; }
+        .equal-btn:hover { background-color: #1a6528; }
+        .zero-btn { grid-column: span 2; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card portfolio-side">
+        <div class="profile-header">
+            <h2>KHAN TANJIM</h2>
+            <p>Computer Engineering Student | Konkuk University</p>
+        </div>
+        <div class="line"></div>
+
+        <div class="section-title">Introduction</div>
+        <div class="section-content">
+            Hello! I am a passionate Computer Engineering student driven by building interactive applications, programming, and engineering modern tech solutions with artificial intelligence assistance.
+        </div>
+
+        <div class="section-title">Personal Profile</div>
+        <div class="section-content">
+            <div class="info-grid">
+                <div class="info-item"><strong>Student ID:</strong> 202616401</div>
+                <div class="info-item"><strong>Age:</strong> 20</div>
+                <div class="info-item"><strong>Homeland:</strong> Dhaka, Bangladesh</div>
+                <div class="info-item"><strong>Current Address:</strong> Gunja, Seoul, South Korea</div>
+                <div class="info-item"><strong>Hobby:</strong> Traveling</div>
+                <div class="info-item"><strong>Father's Profession:</strong> Businessman</div>
+            </div>
+        </div>
+
+        <div class="section-title">Education</div>
+        <div class="section-content">
+            <strong>Konkuk University (Seoul, South Korea)</strong><br>
+            Department of Computer Engineering<br>
+            <span style="font-size: 13px; color: #58a6ff;">Active Enrollment (Academic Year: 2026)</span>
+        </div>
+
+        <div class="section-title">Skills Matrix</div>
+        <div class="section-content">
+            <div class="skill-bar-container">
+                <div class="skill-info"><span>Python & Scripting</span><span>90%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-bar-container">
+                <div class="skill-info"><span>HTML5 & CSS3</span><span>85%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill-bar-container">
+                <div class="skill-info"><span>JavaScript (Basic)</span><span>65%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+            </div>
+            <div class="skill-bar-container">
+                <div class="skill-info"><span>Prompt Engineering & AI Tools</span><span>95%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
+            </div>
+        </div>
+
+        <div class="section-title">My Projects</div>
+        <div class="section-content">
+            <div class="project-item">
+                <h4>📱 Smart To-Do Application (AI Assisted)</h4>
+                <p>An efficiency-focused dynamic task manager module tailored for daily schedules and academic tracking.</p>
+                <a href="https://github.com/tanjim2006kr-del" target="_blank" class="project-link">View Repository</a>
+            </div>
+            <div class="project-item">
+                <h4>🧮 Interactive AI Calculator</h4>
+                <p>A sleek web calculator featuring a highly responsive, modern user interface built using vanilla JavaScript.</p>
+                <a href="https://github.com/tanjim2006kr-del" target="_blank" class="project-link">View Code on GitHub</a>
+            </div>
+        </div>
+
+        <div class="section-title">Contact & Professional Network</div>
+        <div class="section-content">
+            <p>GitHub Profile: <a href="https://github.com/tanjim2006kr-del" target="_blank" style="color: #58a6ff; text-decoration: none;">github.com/tanjim2006kr-del</a></p>
+            <div class="social-links">
+                <a href="mailto:your-email@example.com" class="social-btn email-btn">📧 Contact via Email</a>
+                <a href="https://linkedin.com/" target="_blank" class="social-btn linkedin-btn">💼 Connect on LinkedIn</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card calculator-side">
+        <div class="calc-title">Interactive AI Calculator</div>
+        <div class="calculator">
+            <input type="text" class="calc-screen" value="" disabled />
+            <div class="calc-keys">
+                <button class="calc-btn clear-btn" onclick="clearScreen()">C</button>
+                <button class="calc-btn op-btn" onclick="input('/')">/</button>
+                <button class="calc-btn op-btn" onclick="input('*')">*</button>
+                <button class="calc-btn op-btn" onclick="input('-')">-</button>
+                
+                <button class="calc-btn" onclick="input('7')">7</button>
+                <button class="calc-btn" onclick="input('8')">8</button>
+                <button class="calc-btn" onclick="input('9')">9</button>
+                <button class="calc-btn op-btn" onclick="input('+')">+</button>
+                
+                <button class="calc-btn" onclick="input('4')">4</button>
+                <button class="calc-btn" onclick="input('5')">5</button>
+                <button class="calc-btn" onclick="input('6')">6</button>
+                <button class="calc-btn" onclick="input('.')">.</button>
+                
+                <button class="calc-btn" onclick="input('1')">1</button>
+                <button class="calc-btn" onclick="input('2')">2</button>
+                <button class="calc-btn" onclick="input('3')">3</button>
+                <button class="calc-btn equal-btn" onclick="calculate()">=</button>
+                
+                <button class="calc-btn zero-btn" onclick="input('0')">0</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const screen = document.querySelector('.calc-screen');
+    function input(value) { screen.value += value; }
+    function clearScreen() { screen.value = ''; }
+    function calculate() {
+        try { screen.value = eval(screen.value); } 
+        catch (error) { screen.value = 'Error'; }
+    }
+</script>
+
+</body>
+</html>
